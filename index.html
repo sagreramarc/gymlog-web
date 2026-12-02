@@ -59,30 +59,28 @@ h1{font-size:clamp(46px,8.4vw,104px);line-height:.94;letter-spacing:-.05em;font-
 
 /* ---------- recorrido con el móvil fijo ---------- */
 .story{position:relative;height:520vh;margin-top:-60px}
-.stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:1140px;margin:0 auto;padding:62px 22px 0}
-.steps{position:relative;height:340px}
+.stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:1240px;margin:0 auto;padding:62px 22px 0}
+.steps{position:relative;height:460px}
 .stp{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .6s var(--ease);pointer-events:none}
 .stp.on{opacity:1;transform:none;pointer-events:auto}
 .stp .no{font-weight:800;font-size:15px;color:var(--cy);margin-bottom:12px;font-variant-numeric:tabular-nums}
 .stp h2{font-size:clamp(36px,4.8vw,58px);line-height:1;letter-spacing:-.04em;font-weight:900;margin:0 0 16px}
 .stp p{color:var(--mut);font-size:clamp(17px,1.6vw,19px);margin:0;max-width:30ch}
-.rail{position:absolute;left:-28px;top:20px;bottom:20px;width:3px;border-radius:3px;background:var(--line);overflow:hidden}
-.rail i{display:block;width:100%;height:0;background:var(--cy);box-shadow:0 0 10px var(--cy)}
 .pips{position:absolute;left:0;bottom:0;display:flex;gap:8px}
 .pips i{width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .35s var(--ease),background .35s}
 .pips i.on{width:26px;background:var(--cy)}
 
-.ph{position:relative;justify-self:center;width:300px;height:540px;border-radius:48px;padding:9px;background:linear-gradient(150deg,#2b3a52,#101a29 45%,#1f2c42);box-shadow:0 50px 100px #000c,0 0 0 1px #34465f,0 0 140px #0ab4ff30}
+.ph{position:relative;justify-self:center;height:min(700px,calc(100svh - 110px));aspect-ratio:330/700;border-radius:48px;padding:9px;background:linear-gradient(150deg,#2b3a52,#101a29 45%,#1f2c42);box-shadow:0 50px 100px #000c,0 0 0 1px #34465f,0 0 140px #0ab4ff30}
 .scr{position:relative;height:100%;border-radius:40px;overflow:hidden;background:var(--ink);text-align:left;font-variant-numeric:tabular-nums}
 .lay{position:absolute;inset:0;opacity:0;transform:scale(1.05);transition:opacity .55s,transform .7s var(--ease)}
 .lay.on{opacity:1;transform:none}
 .lay>img{width:100%;height:100%;object-fit:cover;object-position:center top}
-.ring{position:absolute;left:5%;right:5%;top:15.5%;height:12.6%;border-radius:18px;box-shadow:0 0 0 3px var(--cy),0 0 30px #0ab4ffaa;opacity:0}
+.ring{position:absolute;left:4.1%;right:4.1%;top:17.5%;height:9.5%;border-radius:18px;box-shadow:0 0 0 3px var(--cy),0 0 30px #0ab4ffaa;opacity:0}
 .lay.on .ring{animation:ring 1.8s ease-in-out .6s infinite}
 @keyframes ring{0%,100%{opacity:0;transform:scale(1.04)}40%{opacity:1;transform:none}}
 
 /* pantalla en vivo: apuntar series */
-.live{padding:24px 13px 13px;background:radial-gradient(400px 300px at 15% -5%,#0f3b6a,transparent 70%),var(--ink)}
+.live{padding:54px 13px 13px;background:radial-gradient(400px 300px at 15% -5%,#0f3b6a,transparent 70%),var(--ink)}
 .wh{display:flex;justify-content:space-between;align-items:flex-start}
 .rt{font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px}
 .cnt{font-size:12.5px;font-weight:800;color:var(--cy);background:#0ab4ff1f;padding:2px 9px;border-radius:999px}
@@ -119,7 +117,7 @@ h1{font-size:clamp(46px,8.4vw,104px);line-height:.94;letter-spacing:-.05em;font-
 .st.prr{box-shadow:inset 3px 0 0 var(--cy),inset 0 0 0 1.5px #0ab4ffb0,0 0 24px #0ab4ff40}
 .nx{margin-top:9px;border-radius:20px;background:var(--pan);box-shadow:inset 0 0 0 1px var(--line);padding:13px 11px;display:flex;align-items:center;font-weight:800;font-size:15px}
 .nx .cnt{margin-left:auto}
-.ts{position:absolute;left:10px;right:10px;top:16px;z-index:7;display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:17px;background:#0b2236;box-shadow:0 18px 40px #000a,inset 0 0 0 1px #0ab4ff88;transform:translateY(-150%);opacity:0;transition:transform .55s var(--pop),opacity .3s}
+.ts{position:absolute;left:10px;right:10px;top:50px;z-index:7;display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:17px;background:#0b2236;box-shadow:0 18px 40px #000a,inset 0 0 0 1px #0ab4ff88;transform:translateY(-150%);opacity:0;transition:transform .55s var(--pop),opacity .3s}
 .ts.on{transform:none;opacity:1}
 .ts svg{width:28px;height:28px;color:var(--cy);flex:none}
 .ts b{display:block;font-size:14.5px;color:#bfeaff}
@@ -289,7 +287,50 @@ footer nav{display:flex;gap:22px}
 .lng small{color:var(--cy);font-weight:800;font-size:13px;margin-bottom:2px}
 .lng b{font-size:25px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
 
+
+/* barra de estado del iPhone */
+.sb{position:absolute;left:0;right:0;top:0;height:46px;z-index:9;display:flex;align-items:center;justify-content:space-between;padding:4px 26px 0 30px;font-size:14px;font-weight:800;color:#fff;pointer-events:none}
+.sb .di{position:absolute;left:50%;top:11px;width:30%;height:27px;margin-left:-15%;border-radius:20px;background:#000}
+.sb svg{height:12px;width:auto;margin-left:5px}
+.sb span:last-child{display:flex;align-items:center}
+.hbar{position:absolute;left:50%;bottom:7px;width:36%;height:4.5px;margin-left:-18%;border-radius:3px;background:#ffffffcc;z-index:9;pointer-events:none}
+
+/* puntos de cada paso */
+.pts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.pts li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;color:var(--tx);opacity:0;transform:translateX(-14px);transition:opacity .45s,transform .55s var(--ease)}
+.stp.on .pts li{opacity:1;transform:none}
+.stp.on .pts li:nth-child(1){transition-delay:.2s}.stp.on .pts li:nth-child(2){transition-delay:.32s}.stp.on .pts li:nth-child(3){transition-delay:.44s}
+.pts li b{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#0ab4ff1f;color:var(--cy)}
+.pts li b svg{width:15px;height:15px}
+
+/* tarjetas flotantes junto al móvil */
+.phw{position:relative;justify-self:center;display:flex;align-items:center;justify-content:center}
+.cg{position:absolute;inset:0;pointer-events:none;z-index:5}
+.fc{position:absolute;display:flex;align-items:center;gap:11px;padding:12px 15px 12px 12px;border-radius:18px;background:#111b2cf0;box-shadow:0 22px 50px #000b,inset 0 0 0 1px var(--line);white-space:nowrap;opacity:0;transform:translateY(14px) scale(.9);transition:opacity .4s,transform .6s var(--pop)}
+.cg.on .fc{opacity:1;transform:none;animation:bob 5s ease-in-out infinite}
+.cg.on .fc:nth-child(2){transition-delay:.15s;animation-delay:1.2s}
+.cg.on .fc:nth-child(3){transition-delay:.3s;animation-delay:2.4s}
+@keyframes bob{50%{translate:0 -7px}}
+.fc .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,var(--cy)) 18%,transparent);color:var(--c,var(--cy));flex:none}
+.fc .ic svg{width:19px;height:19px}
+.fc b{display:block;font-size:15px;line-height:1.2}
+.fc small{display:block;color:var(--mut);font-size:12.5px;font-weight:700}
+.fc .dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.fl1{right:calc(100% - 60px);top:20%}.fr1{left:calc(100% - 50px);top:44%}.fl2{right:calc(100% - 40px);bottom:15%}
+
+@media (min-width:1500px){
+ .stp h2{font-size:66px}
+ .stp p{font-size:20px}
+ .pts li{font-size:18px}
+}
+
 @media (max-width:900px){
+ .cg,.pts{display:none}
+ .sb{padding:2px 18px 0 24px;font-size:12px;height:40px}
+ .sb .di{top:9px;height:22px}
+ .sb svg:first-child{display:none}
+ .live{padding-top:46px}
+ .phw{order:1}
  .bento{grid-template-columns:1fr 1fr}
  .bt.wide{grid-column:span 2}
  .stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:0;padding-top:74px;justify-items:center}
@@ -298,8 +339,8 @@ footer nav{display:flex;gap:22px}
  .stp .no{margin-bottom:4px}
  .stp h2{font-size:30px;margin-bottom:6px}
  .stp p{font-size:16px;max-width:34ch}
- .rail,.pips{display:none}
- .ph{order:1;height:min(540px,calc(100svh - 74px - 214px));width:auto;aspect-ratio:300/540}
+ .pips{display:none}
+ .ph{height:min(620px,calc(100svh - 74px - 214px));aspect-ratio:330/700}
  .perks{grid-template-columns:1fr 1fr}
  .ins{grid-template-columns:1fr}
 }
@@ -356,16 +397,19 @@ footer nav{display:flex;gap:22px}
 <div class="story" id="recorrido">
  <div class="stick">
   <div class="steps" id="steps">
-   <div class="rail"><i id="railf"></i></div>
-   <div class="stp on"><span class="no">1 de 5</span><h2>Elige tu rutina.</h2><p>Gym Log te propone la que toca hoy. Un toque y empiezas a entrenar.</p></div>
-   <div class="stp"><span class="no">2 de 5</span><h2>Apunta cada serie.</h2><p>Peso, repeticiones y listo. Al lado ves lo que hiciste la última vez, y si lo superas, te lo marca como récord.</p></div>
-   <div class="stp"><span class="no">3 de 5</span><h2>Mira cómo subes.</h2><p>Gráficas de peso máximo, 1RM estimado y volumen para cada ejercicio.</p></div>
-   <div class="stp"><span class="no">4 de 5</span><h2>No rompas la racha.</h2><p>Los días que entrenas se marcan en el calendario, con tus notas y tu objetivo semanal.</p></div>
-   <div class="stp"><span class="no">5 de 5</span><h2>Más de 100 ejercicios.</h2><p>Por grupo muscular y con los colores que elijas. Si falta alguno, lo creas en un segundo.</p></div>
+   <div class="stp on"><span class="no">1 de 5</span><h2>Elige tu rutina.</h2><p>Gym Log te propone la que toca hoy. Un toque y empiezas a entrenar.</p><ul class="pts"><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Rutinas ordenadas en carpetas</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Te propone la que toca hoy</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>O empieza un entreno vacío</li></ul></div>
+   <div class="stp"><span class="no">2 de 5</span><h2>Apunta cada serie.</h2><p>Peso, repeticiones y listo. Al lado ves lo que hiciste la última vez, y si lo superas, te lo marca como récord.</p><ul class="pts"><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Lo de la última vez, al lado</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Récords automáticos</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Calentamiento, fallo y drop sets</li></ul></div>
+   <div class="stp"><span class="no">3 de 5</span><h2>Mira cómo subes.</h2><p>Gráficas de peso máximo, 1RM estimado y volumen para cada ejercicio.</p><ul class="pts"><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Peso máximo y 1RM estimado</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Volumen y repeticiones por peso</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>De la última semana a todo el historial</li></ul></div>
+   <div class="stp"><span class="no">4 de 5</span><h2>No rompas la racha.</h2><p>Los días que entrenas se marcan en el calendario, con tus notas y tu objetivo semanal.</p><ul class="pts"><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Notas y marcas en cada día</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Objetivo de entrenos por semana</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Racha de semanas seguidas</li></ul></div>
+   <div class="stp"><span class="no">5 de 5</span><h2>Más de 100 ejercicios.</h2><p>Por grupo muscular y con los colores que elijas. Si falta alguno, lo creas en un segundo.</p><ul class="pts"><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Ordenados por grupo muscular</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Colores a tu gusto</li><li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Crea los tuyos en un segundo</li></ul></div>
    <div class="pips" id="pips"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   </div>
+  <div class="phw">
+  <div class="cg on" aria-hidden="true"><div class="fc fl1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></span><div><b>Hoy toca Pierna</b><small>Como el miércoles pasado</small></div></div><div class="fc fr1" style="--c:#ffb547"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></span><div><b>Carpeta «Fuerza»</b><small>3 rutinas</small></div></div><div class="fc fl2" style="--c:#b48cff"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg></span><div><b>58 min de media</b><small>por entreno</small></div></div></div><div class="cg" aria-hidden="true"><div class="fc fl1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6"/></svg></span><div><b>Récord: 80 kg × 8</b><small>Press banca con barra</small></div></div><div class="fc fr1" style="--c:#3ddc97"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l5-5 4 4 7-7M15 8h5v5"/></svg></span><div><b>+6,7 %</b><small>vs. la última vez</small></div></div><div class="fc fl2" style="--c:#b48cff"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg></span><div><b>Cronómetro en marcha</b><small>23:41 de entreno</small></div></div></div><div class="cg" aria-hidden="true"><div class="fc fl1" style="--c:#3ddc97"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l5-5 4 4 7-7M15 8h5v5"/></svg></span><div><b>+7,5 kg en un mes</b><small>Curl con barra</small></div></div><div class="fc fr1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6"/></svg></span><div><b>Mejor marca: 40 kg</b><small>Peso máximo</small></div></div><div class="fc fl2" style="--c:#ffb547"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3.5v4M15 3.5v4"/></svg></span><div><b>4 sesiones</b><small>en el último mes</small></div></div></div><div class="cg" aria-hidden="true"><div class="fc fl1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3.5v4M15 3.5v4"/></svg></span><div><b>13 días entrenados</b><small>en noviembre</small></div></div><div class="fc fr1" style="--c:#ff8a3d"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-2 5.5-2 8.5 0 1.4.8 2.5 2 2.5s2-1 2-2.4c0-.9-.3-1.6-.6-2.3C16 9.6 18 12.4 18 15a6 6 0 0 1-12 0c0-4.6 4.6-7.2 6-13Z"/></svg></span><div><b>6 semanas seguidas</b><small>Racha semanal</small></div></div><div class="fc fl2" style="--c:#b48cff"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><b>Nota del día</b><small>«Buenas sensaciones»</small></div></div></div><div class="cg" aria-hidden="true"><div class="fc fl1" style="--c:#ff7a6b"><span class="dot"></span><div><b>Pecho</b><small>14 ejercicios</small></div></div><div class="fc fr1" style="--c:#4fa3ff"><span class="dot"></span><div><b>Espalda</b><small>13 ejercicios</small></div></div><div class="fc fl2" style="--c:#3ddc97"><span class="dot"></span><div><b>Pierna</b><small>16 ejercicios</small></div></div></div>
   <div class="ph">
    <div class="scr" id="scr">
+    <div class="sb" aria-hidden="true"><span>9:41</span><span class="di"></span><span><svg viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12" fill="#fff"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.4A10.4 10.4 0 0 0 8 .3 10.4 10.4 0 0 0 .7 3.2L2 4.6a8.5 8.5 0 0 1 6-2.4Zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.3-1.4A6.8 6.8 0 0 0 8 4a6.8 6.8 0 0 0-4.7 1.8l1.3 1.4C5.5 6.4 6.7 5.9 8 5.9Zm0 3.6-2 2.1L8 13.7l2-2.1Z"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><path d="M24.5 4v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="#fff" fill-opacity=".45"/></svg></span></div>
+    <span class="hbar" aria-hidden="true"></span>
     <div class="lay on"><img src="img/1-rutinas.webp" alt="Pantalla Entrenar con la rutina propuesta" width="720" height="1280"><span class="ring"></span></div>
     <div class="lay live" id="live">
      <div class="ts" id="ts"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10v2h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.6 13 5 5 0 0 1 4 8V5h3V3Zm0 4H6v1a3 3 0 0 0 1 2.2V7Zm10 0v3.2A3 3 0 0 0 18 8V7h-1Z"/></svg><div><b>¡Nuevo récord!</b><small>Press banca: 80 kg × 8</small></div></div>
@@ -377,11 +421,14 @@ footer nav{display:flex;gap:22px}
       <div id="rows"></div></div>
      <div class="nx">Remo con barra<span class="cnt">0/4</span></div>
      <div class="nx">Elevaciones laterales<span class="cnt">0/3</span></div>
+     <div class="nx">Press militar con barra<span class="cnt">0/3</span></div>
+     <div class="nx">Jalón al pecho<span class="cnt">0/3</span></div>
     </div>
     <div class="lay"><img src="img/4-progreso.webp" alt="Gráfica de progreso de un ejercicio" width="720" height="1280"></div>
     <div class="lay"><img src="img/3-calendario.webp" alt="Calendario con los días entrenados" width="720" height="1280"></div>
     <div class="lay"><img src="img/5-ejercicios.webp" alt="Lista de ejercicios con colores por grupo" width="720" height="1280"></div>
    </div>
+  </div>
   </div>
  </div>
 </div>
@@ -509,10 +556,10 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 
 
 /* ---------- recorrido con el móvil fijo ---------- */
-const story=$('#recorrido'),stps=$$('.stp'),lays=$$('.lay'),pips=$$('#pips i'),railf=$('#railf'),N=stps.length;let cur=-1,inStory=false;
+const story=$('#recorrido'),stps=$$('.stp'),lays=$$('.lay'),pips=$$('#pips i'),N=stps.length;let cur=-1,inStory=false;
 function onScroll(){const r=story.getBoundingClientRect(),span=story.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/span));
- inStory=r.top<innerHeight&&r.bottom>0;document.getElementById('dock').classList.toggle('hide',r.top<=0&&r.bottom>=innerHeight);railf.style.height=(p*100)+'%';const i=Math.min(N-1,Math.floor(p*N*0.999));
- if(i!==cur){cur=i;stps.forEach((s,k)=>s.classList.toggle('on',k==i));lays.forEach((s,k)=>s.classList.toggle('on',k==i));pips.forEach((s,k)=>s.classList.toggle('on',k==i));demoGate()}
+ inStory=r.top<innerHeight&&r.bottom>0;document.getElementById('dock').classList.toggle('hide',r.top<=0&&r.bottom>=innerHeight);const i=Math.min(N-1,Math.floor(p*N*0.999));
+ if(i!==cur){cur=i;stps.forEach((s,k)=>s.classList.toggle('on',k==i));lays.forEach((s,k)=>s.classList.toggle('on',k==i));pips.forEach((s,k)=>s.classList.toggle('on',k==i));$$('.cg').forEach((s,k)=>s.classList.toggle('on',k==i));demoGate()}
  $('#top').classList.toggle('s',scrollY>10)}
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});addEventListener('resize',onScroll);
 
