@@ -189,7 +189,109 @@ footer nav{display:flex;gap:22px}
 .toast{position:fixed;left:50%;top:18px;z-index:60;transform:translate(-50%,-180%);padding:13px 20px;border-radius:16px;background:var(--pan2);box-shadow:0 18px 40px #000a,inset 0 0 0 1px var(--line);font-weight:800;transition:transform .5s var(--pop);max-width:calc(100% - 32px)}
 .toast.on{transform:translate(-50%,0)}
 
+
+/* ---------- cifras del héroe ---------- */
+.stats{display:flex;justify-content:center;gap:12px 46px;flex-wrap:wrap;list-style:none;margin:52px 0 0;padding:0}
+.stats li{display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(14px);animation:up .7s var(--ease) forwards;animation-delay:calc(.35s + var(--i)*.1s)}
+.stats b{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mut);font-size:14px;font-weight:700}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* ---------- banda de ejercicios ---------- */
+.mq{padding:70px 0 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq .row{display:flex;gap:12px;width:max-content;animation:mq 46s linear infinite;margin-bottom:12px}
+.mq .row.rv{animation-direction:reverse;animation-duration:54s}
+.mq:hover .row{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ex{display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:16px;background:var(--pan);box-shadow:inset 0 0 0 1px var(--line);font-weight:800;font-size:15px;white-space:nowrap}
+.ex i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.ex small{color:var(--dim);font-weight:700;font-size:13px}
+
+/* ---------- y mucho más (bento) ---------- */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.bt{position:relative;border-radius:28px;background:linear-gradient(180deg,#131e31,#0f1827);box-shadow:inset 0 0 0 1px var(--line);padding:28px;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(26px);transition:opacity .7s,transform .8s var(--ease)}
+.bt.in{opacity:1;transform:none}
+.bt.wide{grid-column:span 2}
+.bt h3{font-size:25px;line-height:1.1;letter-spacing:-.03em;font-weight:900;margin:0 0 8px}
+.bt>p{color:var(--mut);font-size:16px;margin:0 0 24px;max-width:38ch}
+.vis{margin-top:auto}
+.mini{border-radius:20px;background:var(--ink);box-shadow:inset 0 0 0 1px var(--line);padding:14px}
+.mh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:10px}
+.pill{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--a,var(--cy));background:color-mix(in srgb,var(--a,var(--cy)) 14%,transparent);padding:2px 9px;border-radius:999px;transition:color .5s,background .5s}
+
+/* paletas */
+.pal{--a:#0fb8ff;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.pal .mini{transition:box-shadow .5s}
+.pr2{position:relative;display:grid;grid-template-columns:24px 1fr 62px 44px 40px;gap:6px;align-items:center;height:48px;padding:0 6px;border-radius:13px;margin-top:9px;background:color-mix(in srgb,var(--a) 13%,var(--pan2));box-shadow:inset 3px 0 0 var(--a);transition:background .5s,box-shadow .5s;font-variant-numeric:tabular-nums}
+.pr2.rec{box-shadow:inset 3px 0 0 var(--a),inset 0 0 0 1.5px color-mix(in srgb,var(--a) 70%,transparent),0 0 22px color-mix(in srgb,var(--a) 30%,transparent)}
+.pr2 .n{text-align:center;font-weight:800;font-size:13px;color:var(--mut)}
+.pr2 .pv{font-size:12px;color:var(--dim)}
+.pr2 .v{height:34px;border-radius:10px;background:#0b1424;display:grid;place-items:center;font-weight:800;font-size:15px}
+.pr2 .c{height:34px;border-radius:10px;display:grid;place-items:center;background:var(--a);color:#04121c;box-shadow:0 0 16px color-mix(in srgb,var(--a) 55%,transparent);transition:background .5s,box-shadow .5s}
+.pr2 .c svg{width:17px;height:17px}
+.pr2 .bd{position:absolute;left:6px;top:-9px;font-size:10px;font-weight:900;color:#04121c;padding:0 8px;border-radius:999px;background:linear-gradient(110deg,var(--a) 0%,var(--a) 35%,color-mix(in srgb,var(--a) 35%,#fff) 50%,var(--a) 65%,var(--a) 100%);background-size:260% 100%;box-shadow:0 2px 10px color-mix(in srgb,var(--a) 55%,transparent);transition:background-color .5s}
+.pal.sh .bd{animation:recSh 1.2s ease-in-out}
+@keyframes recSh{from{background-position:100% 0}to{background-position:-60% 0}}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sw button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--dim);transition:color .3s}
+.sw button i{width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--ink),0 0 0 4px transparent;transition:box-shadow .35s,transform .35s var(--pop)}
+.sw button[aria-pressed=true]{color:var(--tx)}
+.sw button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--ink),0 0 0 5.5px var(--c),0 0 22px var(--c);transform:scale(1.06)}
+
+/* resumen */
+.sum .done{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;margin-bottom:12px}
+.sum .done b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#03121f;transform:scale(0);transition:transform .6s var(--pop) .3s}
+.bt.in .sum .done b{transform:none}
+.sum .done svg{width:17px;height:17px}
+.k3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.k3 div{border-radius:14px;background:var(--pan2);padding:10px 11px}
+.k3 small{display:block;color:var(--mut);font-size:12px;font-weight:700}
+.k3 b{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.k3 b i{font-style:normal}
+.k3 b span{font-size:12px;color:var(--mut);margin-left:2px}
+.rcs{border-radius:16px;padding:11px 13px;background:linear-gradient(135deg,#0ab4ff2e,#0ab4ff0a);box-shadow:inset 0 0 0 1px #0ab4ff66}
+.rcs>b{display:flex;align-items:center;gap:7px;color:var(--cy);font-size:14px;margin-bottom:3px}
+.rcs>b svg{width:18px;height:18px}
+.rr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s var(--ease)}
+.rr span{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bt.in .rr{opacity:1;transform:none}
+.bt.in .rr:nth-of-type(1){transition-delay:1.1s}.bt.in .rr:nth-of-type(2){transition-delay:1.3s}.bt.in .rr:nth-of-type(3){transition-delay:1.5s}
+
+/* semana */
+.wk7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin-bottom:12px}
+.wk7 small{display:block;font-size:11.5px;font-weight:800;color:var(--mut);margin-bottom:6px}
+.wk7 i{display:grid;place-items:center;width:100%;aspect-ratio:1;max-width:34px;margin:0 auto;border-radius:50%;background:var(--pan2);color:transparent;transition:background .4s,color .4s,box-shadow .4s,transform .5s var(--pop)}
+.wk7 i svg{width:14px;height:14px}
+.wk7 i.on{background:var(--cy);color:#03121f;box-shadow:0 0 14px #0ab4ff88;transform:scale(1.08)}
+.wk7 i.td{box-shadow:inset 0 0 0 2px var(--cy)}
+.strk{display:flex;align-items:center;gap:12px;border-radius:14px;background:var(--pan2);padding:10px 12px;margin-top:8px}
+.strk .fl{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#ff8a3d22;color:#ff9a4d}
+.strk .fl svg{width:22px;height:22px;transform-origin:50% 90%;animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{50%{transform:scale(1.1) rotate(-3deg)}}
+.strk b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.strk small{display:block;color:var(--mut);font-size:12.5px;font-weight:700}
+
+/* tipos de serie */
+.ty{display:grid;gap:7px}
+.ty div{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;height:42px;padding:0 10px 0 6px;border-radius:12px;background:var(--pan2);font-size:14px;font-weight:700;opacity:0;transform:translateX(-16px);transition:opacity .45s,transform .55s var(--pop)}
+.bt.in .ty div{opacity:1;transform:none}
+.bt.in .ty div:nth-child(2){transition-delay:.15s}.bt.in .ty div:nth-child(3){transition-delay:.3s}.bt.in .ty div:nth-child(4){transition-delay:.45s}.bt.in .ty div:nth-child(5){transition-delay:.6s}
+.ty em{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:13px;background:var(--line);color:var(--tx)}
+.ty em.wu{background:#f2d24b26;color:#f2d24b}.ty em.f{background:#ff6b5e26;color:#ff6b5e}.ty em.d{background:#b48cff26;color:#b48cff}.ty em.c{background:#3ddc9726;color:#3ddc97}
+.ty b{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13.5px}
+
+/* idiomas */
+.lng{position:relative;flex:1;min-height:118px;border-radius:20px;background:var(--ink);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.lng div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 18px;opacity:0;transform:translateY(22px);transition:opacity .5s,transform .6s var(--ease)}
+.lng div.on{opacity:1;transform:none}
+.lng div.out{opacity:0;transform:translateY(-22px)}
+.lng small{color:var(--cy);font-weight:800;font-size:13px;margin-bottom:2px}
+.lng b{font-size:25px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+
 @media (max-width:900px){
+ .bento{grid-template-columns:1fr 1fr}
+ .bt.wide{grid-column:span 2}
  .stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:0;padding-top:74px;justify-items:center}
  .steps{height:200px;width:100%;max-width:520px;text-align:center;order:2}
  .stp{justify-content:flex-start;padding-top:18px;align-items:center}
@@ -202,6 +304,12 @@ footer nav{display:flex;gap:22px}
  .ins{grid-template-columns:1fr}
 }
 @media (max-width:640px){
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:20px 10px;margin-top:40px}
+ .bento{grid-template-columns:1fr}
+ .bt.wide{grid-column:auto}
+ .bt{padding:22px}
+ .pal{grid-template-columns:1fr}
+ .mq{padding-top:50px}
  body{font-size:16px}
  .w{padding-left:18px;padding-right:18px}
  .top nav a{display:none}
@@ -236,6 +344,12 @@ footer nav{display:flex;gap:22px}
   <button class="btn pri" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>Instalar gratis</span></button>
   <a class="btn sec" href="https://gymlog-six.vercel.app/">Probar ahora</a>
  </div>
+ <ul class="stats" aria-label="Gym Log en cifras">
+  <li style="--i:0"><b data-n="100" data-s="+">0</b><span>ejercicios</span></li>
+  <li style="--i:1"><b data-n="8">0</b><span>paletas de color</span></li>
+  <li style="--i:2"><b data-n="3">0</b><span>idiomas</span></li>
+  <li style="--i:3"><b>0</b><span>anuncios</span></li>
+ </ul>
 
 </div>
 
@@ -272,7 +386,67 @@ footer nav{display:flex;gap:22px}
  </div>
 </div>
 
-<section>
+<div class="mq" aria-label="Algunos de los ejercicios incluidos">
+ <div class="row"><span class="ex" style="--c:#ff7a6b"><i></i>Press banca con barra<small>Pecho</small></span><span class="ex" style="--c:#4fa3ff"><i></i>Dominadas<small>Espalda</small></span><span class="ex" style="--c:#3ddc97"><i></i>Sentadilla con barra<small>Pierna</small></span><span class="ex" style="--c:#ffb547"><i></i>Press militar<small>Hombro</small></span><span class="ex" style="--c:#b48cff"><i></i>Curl con barra<small>Bíceps</small></span><span class="ex" style="--c:#ff6fb5"><i></i>Extensión en polea<small>Tríceps</small></span><span class="ex" style="--c:#2ed8c8"><i></i>Plancha<small>Abdomen</small></span><span class="ex" style="--c:#f2d24b"><i></i>Cinta<small>Cardio</small></span><span class="ex" style="--c:#4fa3ff"><i></i>Remo con barra<small>Espalda</small></span><span class="ex" style="--c:#3ddc97"><i></i>Peso muerto<small>Pierna</small></span><span class="ex" aria-hidden="true" style="--c:#ff7a6b"><i></i>Press banca con barra<small>Pecho</small></span><span class="ex" aria-hidden="true" style="--c:#4fa3ff"><i></i>Dominadas<small>Espalda</small></span><span class="ex" aria-hidden="true" style="--c:#3ddc97"><i></i>Sentadilla con barra<small>Pierna</small></span><span class="ex" aria-hidden="true" style="--c:#ffb547"><i></i>Press militar<small>Hombro</small></span><span class="ex" aria-hidden="true" style="--c:#b48cff"><i></i>Curl con barra<small>Bíceps</small></span><span class="ex" aria-hidden="true" style="--c:#ff6fb5"><i></i>Extensión en polea<small>Tríceps</small></span><span class="ex" aria-hidden="true" style="--c:#2ed8c8"><i></i>Plancha<small>Abdomen</small></span><span class="ex" aria-hidden="true" style="--c:#f2d24b"><i></i>Cinta<small>Cardio</small></span><span class="ex" aria-hidden="true" style="--c:#4fa3ff"><i></i>Remo con barra<small>Espalda</small></span><span class="ex" aria-hidden="true" style="--c:#3ddc97"><i></i>Peso muerto<small>Pierna</small></span></div>
+ <div class="row rv"><span class="ex" style="--c:#ff7a6b"><i></i>Aperturas en polea<small>Pecho</small></span><span class="ex" style="--c:#3ddc97"><i></i>Hip thrust<small>Pierna</small></span><span class="ex" style="--c:#ffb547"><i></i>Elevaciones laterales<small>Hombro</small></span><span class="ex" style="--c:#4fa3ff"><i></i>Jalón al pecho<small>Espalda</small></span><span class="ex" style="--c:#ff6fb5"><i></i>Press francés<small>Tríceps</small></span><span class="ex" style="--c:#f2d24b"><i></i>Bicicleta<small>Cardio</small></span><span class="ex" style="--c:#b48cff"><i></i>Curl martillo<small>Bíceps</small></span><span class="ex" style="--c:#ff7a6b"><i></i>Fondos en paralelas<small>Pecho</small></span><span class="ex" style="--c:#3ddc97"><i></i>Prensa<small>Pierna</small></span><span class="ex" style="--c:#2ed8c8"><i></i>Rueda abdominal<small>Abdomen</small></span><span class="ex" aria-hidden="true" style="--c:#ff7a6b"><i></i>Aperturas en polea<small>Pecho</small></span><span class="ex" aria-hidden="true" style="--c:#3ddc97"><i></i>Hip thrust<small>Pierna</small></span><span class="ex" aria-hidden="true" style="--c:#ffb547"><i></i>Elevaciones laterales<small>Hombro</small></span><span class="ex" aria-hidden="true" style="--c:#4fa3ff"><i></i>Jalón al pecho<small>Espalda</small></span><span class="ex" aria-hidden="true" style="--c:#ff6fb5"><i></i>Press francés<small>Tríceps</small></span><span class="ex" aria-hidden="true" style="--c:#f2d24b"><i></i>Bicicleta<small>Cardio</small></span><span class="ex" aria-hidden="true" style="--c:#b48cff"><i></i>Curl martillo<small>Bíceps</small></span><span class="ex" aria-hidden="true" style="--c:#ff7a6b"><i></i>Fondos en paralelas<small>Pecho</small></span><span class="ex" aria-hidden="true" style="--c:#3ddc97"><i></i>Prensa<small>Pierna</small></span><span class="ex" aria-hidden="true" style="--c:#2ed8c8"><i></i>Rueda abdominal<small>Abdomen</small></span></div>
+</div>
+
+<section id="mas">
+ <div class="w">
+  <div class="hd"><h2 class="big">Y mucho más dentro.</h2><p class="sub">Lo que te vas a encontrar cuando la abras.</p></div>
+  <div class="bento">
+   <article class="bt wide">
+    <h3>Hazla tuya.</h3><p>Ocho paletas de color, en modo claro u oscuro. Hasta los récords se pintan con tu color.</p>
+    <div class="vis pal" id="pal">
+     <div class="mini"><div class="mh">Press banca con barra<span class="pill">2/4</span></div>
+      <div class="pr2"><span class="n">1</span><span class="pv">75×10</span><span class="v">77,5</span><span class="v">10</span><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div>
+      <div class="pr2 rec"><span class="bd">Récord</span><span class="n">2</span><span class="pv">75×8</span><span class="v">80</span><span class="v">8</span><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div>
+     </div>
+     <div class="sw" id="sw" role="group" aria-label="Paletas de color"></div>
+    </div>
+   </article>
+   <article class="bt">
+    <h3>Mira lo que has hecho.</h3><p>Al terminar, un resumen con tus récords del día.</p>
+    <div class="vis mini sum">
+     <div class="done"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></b>Torso A completado</div>
+     <div class="k3"><div><small>Duración</small><b><i data-n="58">0</i><span>min</span></b></div><div><small>Volumen</small><b><i data-n="6240">0</i><span>kg</span></b></div><div><small>Series</small><b data-n="17">0</b></div></div>
+     <div class="rcs"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6"/></svg>Récords de hoy</b>
+      <div class="rr"><span>Press banca con barra</span><b>80 kg × 8</b></div>
+      <div class="rr"><span>Remo con barra</span><b>72,5 kg × 10</b></div>
+     </div>
+    </div>
+   </article>
+   <article class="bt">
+    <h3>Tu semana, de un vistazo.</h3><p>Entrenos, minutos y series, y la racha de semanas seguidas.</p>
+    <div class="vis mini">
+     <div class="wk7" id="wk7"><div><small>L</small><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></div><div><small>M</small><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></div><div><small>X</small><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></div><div><small>J</small><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></div><div><small>V</small><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></div><div><small>S</small><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></div><div><small>D</small><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></div></div>
+     <div class="k3"><div><small>Entrenos</small><b data-n="3">0</b></div><div><small>Minutos</small><b data-n="174">0</b></div><div><small>Series</small><b data-n="51">0</b></div></div>
+     <div class="strk"><span class="fl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-2 5.5-2 8.5 0 1.4.8 2.5 2 2.5s2-1 2-2.4c0-.9-.3-1.6-.6-2.3C16 9.6 18 12.4 18 15a6 6 0 0 1-12 0c0-4.6 4.6-7.2 6-13Z"/></svg></span><div><b data-n="6">0</b><small>semanas seguidas</small></div></div>
+    </div>
+   </article>
+   <article class="bt">
+    <h3>Series de todo tipo.</h3><p>Calentamiento, al fallo, drop sets y cardio con minutos y calorías.</p>
+    <div class="vis ty">
+     <div><em class="wu">W</em>Calentamiento<b>40 × 12</b></div>
+     <div><em>1</em>Serie normal<b>80 × 8</b></div>
+     <div><em class="f">F</em>Al fallo<b>80 × 6</b></div>
+     <div><em class="d">D</em>Drop set<b>60 × 10</b></div>
+     <div><em class="c">C</em>Cinta<b>25 min · 280 kcal</b></div>
+    </div>
+   </article>
+   <article class="bt">
+    <h3>En tu idioma.</h3><p>Español, catalán o inglés. Se cambia en un toque.</p>
+    <div class="vis lng" id="lng">
+     <div class="on"><small>Español</small><b>Empezar entreno vacío</b></div>
+     <div><small>Català</small><b>Comença un entrenament buit</b></div>
+     <div><small>English</small><b>Start an empty workout</b></div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
  <div class="w">
   <div class="hd"><h2 class="big">Pensada para el gimnasio, no para la oficina.</h2><p class="sub">Botones grandes, teclado numérico y la información justa entre serie y serie.</p></div>
   <div class="perks">
@@ -382,6 +556,34 @@ function pick(p){pc=p;$$('#seg button').forEach(b=>b.setAttribute('aria-selected
  $('#acts').innerHTML=p=='and'?`<a class="btn pri" href="gymlog.apk" download="GymLog.apk">${DL}Descargar APK</a><span class="apk">Para Android. Gratis, 1 MB.</span>`:`<a class="btn pri" href="${APP}" target="_blank" rel="noopener">${p=='ios'?'Abrir en Safari':'Abrir en el navegador'}</a><span class="apk">Se abre gymlog-six.vercel.app</span>`;si=0;clearInterval(sT);lt();if(!RM)sT=setInterval(lt,1700)}
 function lt(){$$('#how li').forEach((l,i)=>l.classList.toggle('on',i==si%3));si++}
 $$('#seg button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.p)));pick(ios?'ios':and?'and':'pc');addEventListener('resize',()=>pick(pc));
+
+
+/* ---------- contadores ---------- */
+const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const cnt=(el)=>{const n=+el.dataset.n,sf=el.dataset.s||'';if(RM){el.textContent=nf(n)+sf;return}const t0=performance.now(),D=1300;
+ const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=nf(Math.round(n*e))+(k==1?sf:'');k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
+setTimeout(()=>$$('.stats [data-n]').forEach(cnt),450);
+
+/* ---------- bento: aparece al verlo ---------- */
+const wkd=[0,2,4];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target;io.unobserve(b);b.classList.add('in');
+ setTimeout(()=>b.querySelectorAll('[data-n]').forEach(cnt),RM?0:500);
+ const w=b.querySelector('#wk7');if(w){const I=w.querySelectorAll('i');I[2].classList.add('td');wkd.forEach((d,k)=>setTimeout(()=>I[d].classList.add('on'),RM?0:600+k*380))}
+}),{threshold:.3});
+$$('.bt').forEach(b=>io.observe(b));
+
+/* paletas */
+const PALS=[['Océano','#0fb8ff'],['Bosque','#3ddc97'],['Ámbar','#ffb02e'],['Fuego','#ff6b57'],['Magenta','#ff5fb0'],['Violeta','#a78bfa'],['Turquesa','#2ee6d0'],['Grafito','#e6e8ec']];
+const pal=$('#pal'),sw=$('#sw');let pi=0,pHold=0,pVis=false;
+sw.innerHTML=PALS.map((p,i)=>`<button type="button" aria-pressed="${i==0}" style="--c:${p[1]}"><i></i>${p[0]}</button>`).join('');
+const setP=i=>{pi=i;pal.style.setProperty('--a',PALS[i][1]);sw.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));pal.classList.remove('sh');void pal.offsetWidth;pal.classList.add('sh')};
+sw.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{setP(i);pHold=Date.now()}));
+new IntersectionObserver(e=>{pVis=e[0].isIntersecting}).observe(pal);
+if(!RM)setInterval(()=>{if(pVis&&Date.now()-pHold>8000)setP((pi+1)%PALS.length)},2200);
+
+/* idiomas */
+const lg=$$('#lng div');let li=0,lVis=false;new IntersectionObserver(e=>{lVis=e[0].isIntersecting}).observe($('#lng'));
+if(!RM)setInterval(()=>{if(!lVis)return;const a=lg[li];a.classList.remove('on');a.classList.add('out');setTimeout(()=>a.classList.remove('out'),600);li=(li+1)%lg.length;lg[li].classList.add('on')},2400);
 
 /* dock móvil */
 const dock=$('#dock');let hv=true,iv=false;const dk=()=>dock.classList.toggle('on',!hv&&!iv);
