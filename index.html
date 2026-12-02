@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#09111F">
 <meta property="og:title" content="Gym Log">
 <meta property="og:description" content="Cada kilo, apuntado. Tu libreta de gimnasio en el móvil.">
-<meta property="og:image" content="https://gymlog-six.vercel.app/icon-512.png">
+<meta property="og:image" content="https://sagreramarc.github.io/gymlog-web/img/icon-512.png">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <style>
@@ -295,7 +295,7 @@ footer nav{display:flex;gap:22px}
     <ol class="how" id="how"></ol>
     <div class="acts" id="acts"></div>
    </div>
-   <div class="qr"><img class="ico" src="img/icon-512.png" alt="" width="120" height="120"><b>Ábrela desde el móvil</b><span>Escribe esta dirección en el navegador de tu móvil:</span><br><span class="url">gymlog-six.vercel.app</span></div>
+   <div class="qr"><img class="ico" src="img/icon-512.png" alt="" width="120" height="120"><b>Ábrela desde el móvil</b><span>Abre esta página en el navegador de tu móvil:</span><br><span class="url">sagreramarc.github.io/gymlog-web</span></div>
   </div>
  </div>
 </section>
@@ -308,7 +308,7 @@ footer nav{display:flex;gap:22px}
    <details><summary>¿Necesito crear una cuenta?<i></i></summary><p>No. Abre la app y empieza a entrenar. La cuenta de Google es opcional y solo sirve para sincronizar tus datos entre dispositivos.</p></details>
    <details><summary>¿Funciona sin internet?<i></i></summary><p>Sí. Una vez instalada, puedes apuntar tus entrenos sin cobertura.</p></details>
    <details><summary>¿Funciona en iPhone?<i></i></summary><p>Sí. Ábrela en Safari, toca Compartir y elige «Añadir a pantalla de inicio».</p></details>
-   <details><summary>¿Dónde se guardan mis datos?<i></i></summary><p>En tu dispositivo, y en tu cuenta si inicias sesión. Lo tienes todo en la <a href="https://gymlog-six.vercel.app/privacidad.html" style="color:var(--cy)">política de privacidad</a>.</p></details>
+   <details><summary>¿Dónde se guardan mis datos?<i></i></summary><p>En tu dispositivo, y en tu cuenta si inicias sesión. Lo tienes todo en la <a href="privacidad.html" style="color:var(--cy)">política de privacidad</a>.</p></details>
   </div>
  </div>
 </section>
@@ -321,7 +321,7 @@ footer nav{display:flex;gap:22px}
 </section>
 </main>
 
-<footer><div class="w"><span>Gym Log 0.81. © 2026</span><nav aria-label="Legal"><a href="https://gymlog-six.vercel.app/privacidad.html">Privacidad</a><a href="mailto:destructorgamesgen2@gmail.com">Contacto</a></nav></div></footer>
+<footer><div class="w"><span>Gym Log 0.81. © 2026</span><nav aria-label="Legal"><a href="privacidad.html">Privacidad</a><a href="mailto:destructorgamesgen2@gmail.com">Contacto</a></nav></div></footer>
 <div class="dock" id="dock"><img src="img/icon-192.png" alt="" width="42" height="42"><div><b>Gym Log</b><small>Gratis, sin anuncios</small></div><button class="btn pri sm" data-install><span>Instalar</span></button></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -379,7 +379,7 @@ const ST={and:['Toca «Descargar APK» desde el móvil','Abre el archivo y permi
 let pc='and',si=0,sT;
 function pick(p){pc=p;$$('#seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p==p));const a=$('#seg [aria-selected=true]'),k=$('#segk');k.style.width=a.offsetWidth+'px';k.style.transform='translateX('+a.offsetLeft+'px)';
  $('#how').innerHTML=ST[p].map((s,i)=>`<li><b>${i+1}</b>${s}</li>`).join('');const DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>';
- $('#acts').innerHTML=p=='and'?`<a class="btn pri" href="gymlog.apk" download="GymLog.apk">${DL}Descargar APK</a><span class="apk">Para Android. Gratis, 1 MB.</span>`:`<a class="btn pri" href="${APP}" target="_blank" rel="noopener">${p=='ios'?'Abrir en Safari':'Abrir en el navegador'}</a><span class="apk">Se abre gymlog-six.vercel.app</span>`;si=0;clearInterval(sT);lt();if(!RM)sT=setInterval(lt,1700)}
+ $('#acts').innerHTML=p=='and'?`<a class="btn pri" href="gymlog.apk" download="GymLog.apk">${DL}Descargar APK</a><span class="apk">Para Android. Gratis, 1 MB.</span>`:`<a class="btn pri" href="${APP}" target="_blank" rel="noopener">${p=='ios'?'Abrir en Safari':'Abrir en el navegador'}</a><span class="apk">Se abre en una pestaña nueva.</span>`;si=0;clearInterval(sT);lt();if(!RM)sT=setInterval(lt,1700)}
 function lt(){$$('#how li').forEach((l,i)=>l.classList.toggle('on',i==si%3));si++}
 $$('#seg button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.p)));pick(ios?'ios':and?'and':'pc');addEventListener('resize',()=>pick(pc));
 
