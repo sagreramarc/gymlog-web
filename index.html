@@ -345,6 +345,7 @@ footer nav{display:flex;gap:22px}
  .ins{grid-template-columns:1fr}
 }
 @media (max-width:640px){
+ .acts .btn{flex:1 1 100%}
  .stats{display:grid;grid-template-columns:1fr 1fr;gap:20px 10px;margin-top:40px}
  .bento{grid-template-columns:1fr}
  .bt.wide{grid-column:auto}
@@ -596,11 +597,11 @@ const APP='https://gymlog-six.vercel.app/';
 $$('[data-install]').forEach(b=>b.addEventListener('click',()=>{
  if(and){location.href='gymlog.apk';toast('Descargando Gym Log. Ábrelo cuando termine para instalarla.');return}
  pick(ios?'ios':'pc');$('#instalar').scrollIntoView({behavior:RM?'auto':'smooth'})}));
-const ST={and:['Toca «Descargar APK» desde el móvil','Abre el archivo y permite instalar apps de esta fuente','Listo: Gym Log aparece en tu pantalla de inicio'],ios:['Toca «Abrir en Safari»','Toca el botón Compartir','Elige «Añadir a pantalla de inicio»'],pc:['Toca «Abrir en el navegador» (Chrome o Edge)','Pulsa el icono de instalar de la barra de direcciones','Ábrela desde tu escritorio cuando quieras']};
+const ST={and:['Elige: descargar el APK o abrirla en Chrome','APK: ábrelo e instálalo. Chrome: menú ⋮ y «Instalar app»','Listo: Gym Log aparece en tu pantalla de inicio'],ios:['Toca «Abrir en Safari»','Toca el botón Compartir','Elige «Añadir a pantalla de inicio»'],pc:['Toca «Abrir en el navegador» (Chrome o Edge)','Pulsa el icono de instalar de la barra de direcciones','Ábrela desde tu escritorio cuando quieras']};
 let pc='and',si=0,sT;
 function pick(p){pc=p;$$('#seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p==p));const a=$('#seg [aria-selected=true]'),k=$('#segk');k.style.width=a.offsetWidth+'px';k.style.transform='translateX('+a.offsetLeft+'px)';
  $('#how').innerHTML=ST[p].map((s,i)=>`<li><b>${i+1}</b>${s}</li>`).join('');const DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>';
- $('#acts').innerHTML=p=='and'?`<a class="btn pri" href="gymlog.apk" download="GymLog.apk">${DL}Descargar APK</a><span class="apk">Para Android. Gratis, 1 MB.</span>`:`<a class="btn pri" href="${APP}" target="_blank" rel="noopener">${p=='ios'?'Abrir en Safari':'Abrir en el navegador'}</a><span class="apk">Se abre gymlog-six.vercel.app</span>`;si=0;clearInterval(sT);lt();if(!RM)sT=setInterval(lt,1700)}
+ $('#acts').innerHTML=p=='and'?`<a class="btn pri" href="gymlog.apk" download="GymLog.apk">${DL}Descargar APK</a><a class="btn sec" href="${APP}" target="_blank" rel="noopener">Instalar desde Chrome</a><span class="apk">El APK ocupa 1 MB. Desde Chrome no descargas nada: se instala como app web.</span>`:`<a class="btn pri" href="${APP}" target="_blank" rel="noopener">${p=='ios'?'Abrir en Safari':'Abrir en el navegador'}</a><span class="apk">Se abre gymlog-six.vercel.app</span>`;si=0;clearInterval(sT);lt();if(!RM)sT=setInterval(lt,1700)}
 function lt(){$$('#how li').forEach((l,i)=>l.classList.toggle('on',i==si%3));si++}
 $$('#seg button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.p)));pick(ios?'ios':and?'and':'pc');addEventListener('resize',()=>pick(pc));
 
